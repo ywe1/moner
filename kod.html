@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>الوكيل منير | متجر الهكرات الاحترافية</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+            color: #eef5ff;
+            overflow-x: hidden;
+            transition: all 0.2s;
+        }
+
+        /* language styles */
+        body.english {
+            direction: ltr;
+            text-align: left;
+        }
+        body.english .rtl-compatible {
+            text-align: left;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header / Nav */
+        .top-bar {
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 1.7rem;
+            background: linear-gradient(135deg, #FFD966, #FFA41F);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            color: #bbb;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 12px;
+            background: #1e2a3a;
+            padding: 8px 15px;
+            border-radius: 50px;
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 5px 12px;
+            border-radius: 40px;
+            transition: 0.2s;
+            color: #ddd;
+        }
+
+        .lang-btn.active {
+            background: #F9A826;
+            color: #0a0f1e;
+            box-shadow: 0 0 8px gold;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #0f172a88;
+            padding: 6px 18px;
+            border-radius: 40px;
+        }
+
+        #usernameDisplay {
+            font-weight: 600;
+            color: #FFD966;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: #FFB347;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: #e63946;
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0 30px;
+        }
+
+        .tab-btn {
+            background: #1e2a47;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ccddee;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn i {
+            font-size: 1.2rem;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: #F9A826;
+            color: #0a0f1e;
+            box-shadow: 0 5px 15px rgba(249,168,38,0.3);
+        }
+
+        /* Products grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background: rgba(18, 25, 45, 0.85);
+            backdrop-filter: blur(4px);
+            border-radius: 30px;
+            padding: 18px;
+            border: 1px solid rgba(255, 200, 100, 0.2);
+            transition: 0.3s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #F9A826;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .price-options {
+            margin: 15px 0;
+        }
+
+        .duration-select, .country-select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 40px;
+            background: #0f1422;
+            color: white;
+            border: 1px solid #F9A826;
+            font-weight: 500;
+        }
+
+        .current-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ffd966, #ff9f2e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 10px 0;
+        }
+
+        .add-to-cart {
+            background: #F9A826;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .add-to-cart:hover {
+            background: #ffbc4a;
+            transform: scale(0.98);
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 400px;
+            height: 100vh;
+            background: #0b1120ee;
+            backdrop-filter: blur(20px);
+            z-index: 1100;
+            transition: 0.3s;
+            padding: 20px;
+            border-left: 2px solid #F9A826;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        body.english .cart-sidebar {
+            right: auto;
+            left: -450px;
+        }
+        body.english .cart-sidebar.open {
+            left: 0;
+            right: auto;
+        }
+        .cart-sidebar.open {
+            right: 0;
+        }
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #F9A826;
+        }
+        .cart-items {
+            flex: 1;
+        }
+        .cart-item {
+            background: #1a2340;
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 20px;
+        }
+        .checkout-btn {
+            background: #2ecc71;
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: bold;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+        .contact-modal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #000000cc;
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .contact-card {
+            background: #111927;
+            padding: 30px;
+            border-radius: 40px;
+            text-align: center;
+            width: 340px;
+            border: 1px solid gold;
+        }
+        .contact-icons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin: 25px 0;
+        }
+        .contact-icons a {
+            font-size: 3rem;
+            color: white;
+            transition: 0.2s;
+        }
+        .telegram-icon { color: #26A5E4; }
+        .whatsapp-icon { color: #25D366; }
+        .close-modal {
+            background: #e63946;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 30px;
+            margin-top: 15px;
+        }
+        .footer-channels {
+            margin-top: 60px;
+            background: #03070faa;
+            border-radius: 40px;
+            padding: 25px;
+            text-align: center;
+        }
+        .channel-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .channel-list a {
+            color: #FFD966;
+            background: #00000055;
+            padding: 5px 12px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            .cart-sidebar { width: 100%; }
+            .tab-btn { padding: 8px 16px; font-size: 0.8rem; }
+        }
+        .username-input {
+            background: #111822;
+            border: 1px solid #F9A826;
+            border-radius: 30px;
+            padding: 6px 12px;
+            color: white;
+            outline: none;
+            width: 130px;
+        }
+    </style>
+</head>
+<body>
+<div class="top-bar">
+    <div class="container header-flex">
+        <div class="logo">
+            <h1>⚡ الوكيل منير | Agent Munir</h1>
+            <p><i class="fas fa-shield-alt"></i> <span data-key="slogan">أقوى الهكرات بزيادة 10% فقط | Official Store</span></p>
+        </div>
+        <div class="lang-switch">
+            <button class="lang-btn active" data-lang="ar">🇸🇦 عربي</button>
+            <button class="lang-btn" data-lang="en">🇬🇧 English</button>
+        </div>
+        <div class="user-section">
+            <i class="fas fa-user-astronaut"></i>
+            <input type="text" id="usernameInput" class="username-input" placeholder="username / يوزر" value="player_2025">
+            <span id="usernameDisplay">👤 player_2025</span>
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- category tabs -->
+    <div class="category-tabs" id="tabsContainer">
+        <button class="tab-btn active" data-cat="android_pool"><i class="fab fa-android"></i> <span data-key="cat_android_pool">اندرويد بلياردو</span></button>
+        <button class="tab-btn" data-cat="android_pubg"><i class="fab fa-android"></i> <span data-key="cat_android_pubg">اندرويد ببجي</span></button>
+        <button class="tab-btn" data-cat="ios_pool"><i class="fab fa-apple"></i> <span data-key="cat_ios_pool">ايفون بلياردو</span></button>
+        <button class="tab-btn" data-cat="ios_pubg"><i class="fab fa-apple"></i> <span data-key="cat_ios_pubg">ايفون ببجي</span></button>
+        <button class="tab-btn" data-cat="extras"><i class="fas fa-gem"></i> <span data-key="cat_extras">شحن + حسابات</span></button>
+    </div>
+
+    <div id="productsContainer" class="products-grid"></div>
+
+    <!-- footer channels -->
+    <div class="footer-channels">
+        <h3><i class="fab fa-telegram"></i> <span data-key="official_channels">قنواتنا الرسمية</span> | @Mu_nir1</h3>
+        <div class="channel-list">
+            <a href="https://t.me/dragon_eiad" target="_blank">🐉 Dragon Eiad</a>
+            <a href="https://t.me/Ninja_122" target="_blank">🥷 Ninja 122</a>
+            <a href="https://t.me/Im_King21" target="_blank">👑 Im King</a>
+            <a href="https://t.me/k7m_66" target="_blank">⚡ k7m</a>
+            <a href="https://t.me/Snake_Munir" target="_blank">🐍 Snake Munir</a>
+            <a href="https://t.me/GBD_12" target="_blank">🛒 GBD Store</a>
+            <a href="https://t.me/Munir1Gamer" target="_blank">🎮 Munir Gamer</a>
+            <a href="https://t.me/Billiar8" target="_blank">🎱 Billiar8</a>
+            <a href="https://t.me/MODGBD" target="_blank">🔥 MOD GBD</a>
+            <a href="https://t.me/ZOLO_Munir" target="_blank">🌀 ZOLO Munir</a>
+        </div>
+    </div>
+</div>
+
+<!-- Cart Sidebar -->
+<div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+        <span><i class="fas fa-cart-plus"></i> <span data-key="cart_title">سلة المشتريات</span></span>
+        <i class="fas fa-times" id="closeCart" style="cursor:pointer"></i>
+    </div>
+    <div id="cartItemsList" class="cart-items"></div>
+    <button id="checkoutBtn" class="checkout-btn"><i class="fas fa-check-circle"></i> <span data-key="checkout">إتمام الشراء</span></button>
+</div>
+
+<!-- contact modal -->
+<div id="contactModal" class="contact-modal">
+    <div class="contact-card">
+        <i class="fas fa-headset" style="font-size: 2.5rem; color:#F9A826"></i>
+        <h3 data-key="contact_agent">تواصل مع الوكيل منير</h3>
+        <div class="contact-icons">
+            <a href="https://t.me/Mu_nir1" target="_blank" class="telegram-icon"><i class="fab fa-telegram"></i></a>
+            <a href="https://wa.me/96181234567?text=أريد%20شراء%20هكر" target="_blank" class="whatsapp-icon"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p data-key="contact_note">اضغط على الأيقونة للتواصل المباشر</p>
+        <button class="close-modal" id="closeModalBtn"><span data-key="close">إغلاق</span></button>
+    </div>
+</div>
+
+<script>
+    // ---------- Data: Products with base USD prices (before +10% markup) ----------
+    const productsData = [
+        // Android Pool (بلياردو اندرويد)
+        { id: "aimking", nameAr: "🎱 هكر بلياردو ايم كنك | AimKing", nameEn: "🎱 AimKing 8 Ball Pool", category: "android_pool", baseUSD: { d3: 12, week: 20, month: 30 } },
+        { id: "snake_engine", nameAr: "🐍 هكر بلياردو الثعبان | Snake Engine", nameEn: "🐍 Snake Engine Hack", category: "android_pool", baseUSD: { d3: 11, week: 18, month: 28 } },
+        { id: "ninja_hack", nameAr: "🥷 هكر بلياردو نينجا | Ninja (الأصلي)", nameEn: "🥷 Ninja Original Hack", category: "android_pool", baseUSD: { d3: 10, week: 17, month: 25 } },
+        { id: "ailxpro", nameAr: "❤️ هكر بلياردو ايم اكس برو | Ail X PRO", nameEn: "❤️ Ail X PRO Hack", category: "android_pool", baseUSD: { d3: 13, week: 22, month: 32 } },
+        { id: "kos_hack", nameAr: "🎯 هكر بلياردو كورس | Kos", nameEn: "🎯 Kos Hack", category: "android_pool", baseUSD: { d3: 9, week: 15, month: 22 } },
+        // Android PUBG
+        { id: "zolo_pubg", nameAr: "🤪 ZOLO PUBG | هكر ببجي زولو", nameEn: "🤪 ZOLO PUBG Hack", category: "android_pubg", baseUSD: { d3: 8, week: 14, month: 20 } },
+        { id: "gbd_pubg", nameAr: "😍 GBD PUBG | هكر ببجي GBD", nameEn: "😍 GBD PUBG Hack", category: "android_pubg", baseUSD: { d3: 8, week: 14, month: 20 } },
+        // iOS Pool
+        { id: "wizard_ios", nameAr: "🎱 هكر بلياردو الساحر | Wizard 8BP", nameEn: "🎱 Wizard 8 Ball Pool iOS", category: "ios_pool", baseUSD: { d3: 14, week: 24, month: 35 } },
+        { id: "gbd_ios_pool", nameAr: "🎱 هكر GBD بلياردو | GBD 8BP", nameEn: "🎱 GBD 8 Ball Pool iOS", category: "ios_pool", baseUSD: { d3: 14, week: 24, month: 35 } },
+        // iOS PUBG
+        { id: "pubg_zone", nameAr: "⭐ هكر ببجي زون | PUBG ZONE", nameEn: "⭐ PUBG ZONE iOS", category: "ios_pubg", baseUSD: { d3: 10, week: 17, month: 25 } },
+        { id: "dolphin_pubg", nameAr: "🐬 هكر ببجي دولفين | DOLPHIN", nameEn: "🐬 DOLPHIN PUBG", category: "ios_pubg", baseUSD: { d3: 12, week: 20, month: 30 } },
+        { id: "oasis_njb", nameAr: "🥰 OASIS NO JAILBREAK | ببجي بدون جيلبريك", nameEn: "🥰 OASIS No Jailbreak", category: "ios_pubg", baseUSD: { d3: 11, week: 19, month: 28 } },
+        // Extras (شحن عروض وحسابات)
+        { id: "coins_charge", nameAr: "💰 شحن كوينز | Coins", nameEn: "💰 Coins Top-Up", category: "extras", baseUSD: { d3: 5, week: 12, month: 18 } },
+        { id: "cash_charge", nameAr: "💵 شحن كاش | Cash", nameEn: "💵 Cash Shipping", category: "extras", baseUSD: { d3: 6, week: 13, month: 20 } },
+        { id: "golden_shot", nameAr: "🎯 شحن جولدن شوت | Golden Shot", nameEn: "🎯 Golden Shot", category: "extras", baseUSD: { d3: 4, week: 9, month: 14 } },
+        { id: "accounts_sale", nameAr: "⚫️ شراء حسابات جاهزة | Accounts", nameEn: "⚫️ Ready Accounts", category: "extras", baseUSD: { d3: 7, week: 15, month: 25 } },
+    ];
+
+    // Countries with currency rates (based on Ninja monthly = 25 USD, mapping to local price)
+    const countries = [
+        { nameAr: "العراق", nameEn: "Iraq", code: "IQD", rate: 1800, symbol: "د.ع", ninjaMonthLocal: 45000 },
+        { nameAr: "مصر", nameEn: "Egypt", code: "EGP", rate: 48, symbol: "ج.م", ninjaMonthLocal: 1200 },
+        { nameAr: "لبنان", nameEn: "Lebanon", code: "USD", rate: 1, symbol: "$", ninjaMonthLocal: 25 },
+        { nameAr: "الأردن", nameEn: "Jordan", code: "JOD", rate: 1, symbol: "د.ا", ninjaMonthLocal: 25 },
+        { nameAr: "تركيا", nameEn: "Turkey", code: "TRY", rate: 60, symbol: "₺", ninjaMonthLocal: 1500 },
+        { nameAr: "باكستان", nameEn: "Pakistan", code: "PKR", rate: 356, symbol: "Rs", ninjaMonthLocal: 8900 },
+        { nameAr: "سوريا", nameEn: "Syria", code: "SYP", rate: 160, symbol: "ل.س", ninjaMonthLocal: 4000 },
+        { nameAr: "السعودية", nameEn: "Saudi", code: "SAR", rate: 5.6, symbol: "ر.س", ninjaMonthLocal: 140 },
+        { nameAr: "فلسطين", nameEn: "Palestine", code: "ILS", rate: 8, symbol: "₪", ninjaMonthLocal: 200 },
+        { nameAr: "بينانس (دولار)", nameEn: "Binance USD", code: "USDT", rate: 1, symbol: "$", ninjaMonthLocal: 25 }
+    ];
+
+    let currentLang = "ar";
+    let activeCategory = "android_pool";
+    let cart = []; // each item { id, name, durationKey, durationLabel, finalPriceLocal, countryCode, symbol, countryName }
+    let currentUsername = "player_2025";
+
+    // helper: apply +10% markup to baseUSD price then convert to local currency
+    function getPriceWithMarkupAndCountry(baseUSD, country, durationKey) {
+        let usdBase = baseUSD[durationKey];
+        let usdWithMarkup = usdBase * 1.10;   // increase 10%
+        let localPrice = usdWithMarkup * country.rate;
+        return Math.round(localPrice);
+    }
+
+    function renderProducts() {
+        const container = document.getElementById("productsContainer");
+        const filtered = productsData.filter(p => p.category === activeCategory);
+        if(filtered.length === 0) { container.innerHTML = "<div style='text-align:center'><i class='fas fa-box-open'></i> لا توجد منتجات</div>"; return; }
+        container.innerHTML = filtered.map(prod => {
+            const name = currentLang === "ar" ? prod.nameAr : prod.nameEn;
+            return `
+            <div class="product-card" data-id="${prod.id}">
+                <div class="product-title">${name} <i class="fas fa-crown" style="color:#F9A826"></i></div>
+                <div class="price-options">
+                    <select class="duration-select" data-id="${prod.id}">
+                        <option value="d3">3 أيام / 3 Days</option>
+                        <option value="week">أسبوع / Week</option>
+                        <option value="month">شهر / Month</option>
+                    </select>
+                    <select class="country-select" data-id="${prod.id}">
+                        ${countries.map(c => `<option value="${c.code}" data-rate="${c.rate}" data-symbol="${c.symbol}" data-namear="${c.nameAr}" data-nameen="${c.nameEn}">${currentLang === "ar" ? c.nameAr : c.nameEn}</option>`).join('')}
+                    </select>
+                    <div class="current-price" id="priceDisplay-${prod.id}">--</div>
+                </div>
+                <button class="add-to-cart" data-id="${prod.id}"><i class="fas fa-cart-plus"></i> <span data-key="add_to_cart">اضف للسلة</span></button>
+            </div>`;
+        }).join('');
+        // attach events after render
+        document.querySelectorAll('.duration-select, .country-select').forEach(sel => {
+            sel.addEventListener('change', (e) => updatePriceForProduct(sel.closest('.product-card').dataset.id));
+        });
+        filtered.forEach(prod => updatePriceForProduct(prod.id));
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', (e) => addToCartHandler(btn.closest('.product-card').dataset.id));
+        });
+    }
+
+    function updatePriceForProduct(productId) {
+        const product = productsData.find(p => p.id === productId);
+        if(!product) return;
+        const card = document.querySelector(`.product-card[data-id="${productId}"]`);
+        const durationSelect = card.querySelector('.duration-select');
+        const countrySelect = card.querySelector('.country-select');
+        const duration = durationSelect.value;
+        const selectedOption = countrySelect.options[countrySelect.selectedIndex];
+        const countryCode = selectedOption.value;
+        const country = countries.find(c => c.code === countryCode);
+        if(!country) return;
+        const basePrices = product.baseUSD;
+        let localPrice = getPriceWithMarkupAndCountry(basePrices, country, duration);
+        let durationLabel = duration === 'd3' ? (currentLang === 'ar' ? '3 أيام' : '3 Days') : (duration === 'week' ? (currentLang === 'ar' ? 'اسبوع' : 'Week') : (currentLang === 'ar' ? 'شهر' : 'Month'));
+        const symbol = country.symbol;
+        const priceSpan = card.querySelector(`#priceDisplay-${productId}`);
+        priceSpan.innerHTML = `${durationLabel}: ${localPrice} ${symbol} <span style="font-size:0.8rem;">(+10% markup)</span>`;
+        priceSpan.setAttribute('data-lprice', localPrice);
+        priceSpan.setAttribute('data-dur', duration);
+        priceSpan.setAttribute('data-country', countryCode);
+        priceSpan.setAttribute('data-symbol', symbol);
+        priceSpan.setAttribute('data-countryname', currentLang === 'ar' ? country.nameAr : country.nameEn);
+    }
+
+    function addToCartHandler(productId) {
+        const product = productsData.find(p => p.id === productId);
+        if(!product) return;
+        const card = document.querySelector(`.product-card[data-id="${productId}"]`);
+        const durationSelect = card.querySelector('.duration-select');
+        const countrySelect = card.querySelector('.country-select');
+        const duration = durationSelect.value;
+        const countryObj = countries.find(c => c.code === countrySelect.value);
+        const basePrices = product.baseUSD;
+        const finalLocal = getPriceWithMarkupAndCountry(basePrices, countryObj, duration);
+        let durationLabel = duration === 'd3' ? '3 أيام' : (duration === 'week' ? 'اسبوع' : 'شهر');
+        if(currentLang === 'en') durationLabel = duration === 'd3' ? '3 Days' : (duration === 'week' ? 'Week' : 'Month');
+        const productName = currentLang === "ar" ? product.nameAr : product.nameEn;
+        cart.push({
+            id: product.id+Date.now(),
+            name: productName,
+            duration: durationLabel,
+            price: finalLocal,
+            symbol: countryObj.symbol,
+            country: currentLang === "ar" ? countryObj.nameAr : countryObj.nameEn
+        });
+        updateCartUI();
+        document.getElementById("cartSidebar").classList.add("open");
+    }
+
+    function updateCartUI() {
+        const cartContainer = document.getElementById("cartItemsList");
+        const countSpan = document.getElementById("cartCount");
+        countSpan.innerText = cart.length;
+        if(cart.length === 0) { cartContainer.innerHTML = `<div class="empty-cart">🛒 السلة فارغة</div>`; return; }
+        cartContainer.innerHTML = cart.map((item, idx) => `
+            <div class="cart-item">
+                <strong>${item.name}</strong><br>
+                ${item.duration} | ${item.country}<br>
+                السعر: ${item.price} ${item.symbol}
+                <button class="remove-item" data-idx="${idx}" style="background:#e63946; border:none; border-radius:20px; padding:4px 10px; margin-top:5px; cursor:pointer;">✖ حذف</button>
+            </div>
+        `).join('');
+        document.querySelectorAll('.remove-item').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = parseInt(btn.dataset.idx);
+                cart.splice(idx,1);
+                updateCartUI();
+            });
+        });
+    }
+
+    function checkoutAction() {
+        if(cart.length === 0) { alert(currentLang === 'ar' ? 'السلة فارغة!' : 'Cart is empty'); return; }
+        document.getElementById("contactModal").style.visibility = "visible";
+        document.getElementById("contactModal").style.opacity = "1";
+        cart = [];
+        updateCartUI();
+        document.getElementById("cartSidebar").classList.remove("open");
+    }
+
+    // language handling
+    const translations = {
+        ar: { slogan: "أقوى الهكرات بزيادة 10% فقط | المتجر الرسمي", cat_android_pool: "اندرويد بلياردو", cat_android_pubg: "اندرويد ببجي", cat_ios_pool: "ايفون بلياردو", cat_ios_pubg: "ايفون ببجي", cat_extras: "شحن + حسابات", add_to_cart: "اضف للسلة", checkout: "إتمام الشراء", cart_title: "سلة المشتريات", contact_agent: "تواصل مع الوكيل منير", close: "إغلاق", official_channels: "قنواتنا الرسمية" },
+        en: { slogan: "Strongest hacks +10% markup | Official Store", cat_android_pool: "Android Pool Hacks", cat_android_pubg: "Android PUBG Hacks", cat_ios_pool: "iPhone Pool Hacks", cat_ios_pubg: "iPhone PUBG Hacks", cat_extras: "Charges + Accounts", add_to_cart: "Add to Cart", checkout: "Checkout", cart_title: "Shopping Cart", contact_agent: "Contact Agent Munir", close: "Close", official_channels: "Official Channels" }
+    };
+    function applyLanguage() {
+        document.documentElement.lang = currentLang;
+        document.body.classList.toggle('english', currentLang === 'en');
+        document.body.classList.toggle('rtl', currentLang === 'ar');
+        for(let key in translations[currentLang]) {
+            document.querySelectorAll(`[data-key="${key}"]`).forEach(el => el.innerText = translations[currentLang][key]);
+        }
+        renderProducts();
+        updateCartUI();
+    }
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentLang = btn.dataset.lang;
+            applyLanguage();
+        });
+    });
+    // username
+    document.getElementById("usernameInput").addEventListener("change", (e) => {
+        currentUsername = e.target.value.trim() || "Guest";
+        document.getElementById("usernameDisplay").innerHTML = `👤 ${currentUsername}`;
+    });
+    document.getElementById("usernameDisplay").innerHTML = `👤 ${currentUsername}`;
+    // cart sidebar
+    document.getElementById("cartIcon").addEventListener("click", () => document.getElementById("cartSidebar").classList.add("open"));
+    document.getElementById("closeCart").addEventListener("click", () => document.getElementById("cartSidebar").classList.remove("open"));
+    document.getElementById("checkoutBtn").addEventListener("click", checkoutAction);
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+        document.getElementById("contactModal").style.visibility = "hidden";
+        document.getElementById("contactModal").style.opacity = "0";
+    });
+    // tabs
+    document.querySelectorAll(".tab-btn").forEach(tab => {
+        tab.addEventListener("click", () => {
+            document.querySelectorAll(".tab-btn").forEach(t => t.classList.remove("active"));
+            tab.classList.add("active");
+            activeCategory = tab.dataset.cat;
+            renderProducts();
+        });
+    });
+    // initial
+    applyLanguage();
+    renderProducts();
+</script>
+</body>
+</html>
